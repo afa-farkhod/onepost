@@ -1,0 +1,38 @@
+# Copy to config.yaml (which git ignores) and replace the placeholder IDs
+# `onepost discover <platform>` lists the IDs your bots can see
+
+destinations:
+  # Your own test channels. Send here first: onepost send post.md --to test
+  - id: test-telegram
+    platform: telegram
+    target: "-10010xxx00001"
+    groups: [test]
+  - id: test-slack
+    platform: slack
+    target: C0000000TEST
+    groups: [test]
+
+  # 1:1 channels. A partner can be in several groups.
+  - id: test-example-telegram
+    platform: telegram
+    target: "-1001000000002"
+    groups: [tests]
+  - id: test-example-slack
+    platform: slack
+    target: C0000000VAL
+    groups: [tests]
+  - id: rpc-example
+    platform: telegram
+    target: "-10010xxcx00003"
+    groups: [rpc]
+  - id: exchange-example
+    platform: slack
+    target: C0000000EXC
+    groups: [exchanges, rpc]
+
+# Which groups each kind of announcement goes to. Adjust to match your process.
+# Only 1:1 partner channels are listed here
+post_types:
+  upgrade: [tests, rpc, exchanges]
+  proposal: [tests]
+  security: [tests, rpc, exchanges]
